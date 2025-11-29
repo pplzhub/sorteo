@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigo Secreto 🎁</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>Amigo Secreto</h1>
+        <p>Registra tu nombre y tus deseos, luego que el administrador inicie el sorteo.</p>
+    </header>
+
+    <div class="container">
+        
+        <section class="card registration-section">
+            <h2>🎉 Inscríbete</h2>
+            <form id="registration-form">
+                <input type="text" id="participant-name" placeholder="Tu Nombre (Ej: Pedro)" required>
+                <textarea id="wish-list" placeholder="Cosas que te gustaría que te regalen (Ej: Ropa deportiva, Banda elástica)" required></textarea>
+                <button type="submit" class="btn primary">Registrar Participante</button>
+                <p id="registration-message" class="message"></p>
+            </form>
+        </section>
+
+        <section class="card registered-section">
+            <h2>👥 Participantes Registrados (<span id="participant-count">0</span>)</h2>
+            <ul id="participant-list" class="participant-board">
+                </ul>
+        </section>
+
+        <section class="card draw-section">
+            <h2>🍀 Realizar Sorteo (Solo Admin)</h2>
+            <p>El administrador *no* debe registrarse como participante.</p>
+            <input type="password" id="admin-password" placeholder="Contraseña de Administrador (admin)">
+            <button id="draw-button" class="btn secondary" disabled>Iniciar Sorteo</button>
+
+            <div id="result-area" class="result-area hidden">
+                <h3>Administrador: Revelación Individual</h3>
+                <p>Seleccione al participante para ver a su Amigo Secreto.</p>
+                
+                <select id="participant-selector">
+                    <option value="" disabled selected>--- Elegir Participante ---</option>
+                </select>
+                <button id="lookup-button" class="btn secondary">Buscar Resultado</button>
+
+                <div id="lookup-result" class="hidden">
+                    <p>El amigo secreto de <strong><span id="lookup-participant-name"></span></strong> es...</p>
+                    <p id="drawn-name" class="drawn-name"></p>
+                    
+                    <button id="reveal-button" class="btn primary hidden">Ver Deseos de Regalo</button>
+                    
+                    <div id="wish-details" class="wish-details hidden">
+                        <h4>Le gustaría que le regalen:</h4>
+                        <p id="drawn-wishes"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
